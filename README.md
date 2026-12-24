@@ -205,15 +205,15 @@ The job passes (exit code 0) only when every page passes.
   | Plan | What you get |
   |---|---|
   | No account | Score, finding counts and the details of the 5 most important findings (Chrome extension and website check). The tools in your editor, the MCP server and the CLI need at least a free account and a key. |
-  | Free (free account) | Works with your key (MCP server, CLI, VS Code, editor kits). One page per check, the details of every A and AA finding on that page, summary PDF and Excel reports. |
-  | Pro | Everything in Free, plus multi-page scans (as many pages as your plan allows, the same in every channel), WCAG AAA findings, AI code fix suggestions, full PDF and Excel reports, CI checks (the GitHub Action and the `accessfy` command in CI, `audit:ci` key scope). |
+  | Free (free account) | Works with your key (MCP server, CLI, VS Code, editor kits). One page per check, the details of every A and AA finding on that page, summary PDF and Excel reports; AI code fix suggestions in the accessfy.ai dashboard, paid from your monthly AI credits. |
+  | Pro | Everything in Free, plus multi-page scans (as many pages as your plan allows, the same in every channel), WCAG AAA findings, full PDF and Excel reports, CI checks (the GitHub Action and the `accessfy` command in CI, `audit:ci` key scope). |
   | Team and above | Everything in Pro, plus the REST API and the live bridge. |
   <!-- afy:plan-block:end -->
 
   Prices and the full list: https://accessfy.ai/pricing
 - **Key:** dashboard → Settings → API keys, with the **CI audit (audit:ci)** permission. Valid for one year; create a new one and update the secret before it expires.
 - **Monthly allowance:** each page checked counts as one scan in your plan's monthly scan allowance. Monthly scans: Free 300 (at most 30 a day); on paid plans your plan's limits apply. One count is shared by every Accessfy tool (dashboard, Chrome extension, VS Code, MCP server and CLI, Claude Code, test-matchers, GitHub Action, Netlify, REST API); in a run of several pages each page counts as one scan. Pages per run: Free 1; on paid plans the page limit per run depends on your plan. The action sends the workflow run ID (`X-CI-Run-Id`) and the server counts the pages of that run; when the limit is reached (`run_page_limit`) the remaining pages are not scanned and do not use monthly scans, and the log, the annotation and the job summary say so (`exit-reason: stopped-early`).
-- **Pages are checked a few at a time** (`concurrency`, default 3; the first page alone). A page check that takes longer than 3 minutes is stopped and counts as failed. Long lists take longer; split them into several steps if needed.
+- **Pages are checked a few at a time** (`concurrency`, default 3; the first page alone). A page check that takes longer than 5 minutes is stopped and counts as failed. Long lists take longer; split them into several steps if needed.
 
 ## Common problems
 

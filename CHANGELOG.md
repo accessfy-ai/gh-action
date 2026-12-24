@@ -2,6 +2,15 @@
 
 Format: Keep a Changelog. Versioning: SemVer. `@v1` always points to the newest 1.x release.
 
+## 1.1.4 - 2026-12-25
+
+Site · [accessfy.ai](https://accessfy.ai)
+
+### Changed
+
+- Slow pages now return their result: the action waits up to five minutes for a page.
+- Fixed: when a page has counts but no list of findings, the "only new" gate fails instead of passing.
+
 ## 1.1.3 - 2026-12-23
 
 Site · [accessfy.ai](https://accessfy.ai)

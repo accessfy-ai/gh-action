@@ -5,6 +5,9 @@
 - Idempotency-Key ile tekrar koşuda çift kayıt yok; RateLimit-* ve Retry-After başlıklarına uyum.
 - Depo yalnız derlenmiş dağıtımı (`dist/index.mjs`) içerir; bütünlük için `SHA256SUMS.txt`. Kaynak kod yayımlanmaz.
 
+## v1.1.4 (25.12.2026)
+- Yavaş sayfalar artık sonuç verir: eylem bir sayfa için beş dakikaya kadar bekler.
+
 ## v1.1.3 (23.12.2026)
 - Yalnız paketleme: `dist/index.mjs` küçültülmüş derlenir; girdiler, çıktılar ve sonuçlar aynıdır.
 

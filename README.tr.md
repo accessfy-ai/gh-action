@@ -131,15 +131,15 @@ CI özellikleri (temel çizgi, eşikler, site haritası, PR yorumu, rapor dosyal
   | Plan | Neler var |
   |---|---|
   | Hesapsız | Skor, bulgu sayıları ve en önemli 5 bulgunun ayrıntısı (Chrome uzantısı ve sitedeki denetim). Editörünüzdeki araçlar, MCP sunucusu ve CLI en az ücretsiz bir hesap ve anahtar ister. |
-  | Free (ücretsiz hesap) | Anahtarınızla çalışır (MCP sunucusu, CLI, VS Code, editör kitleri). Denetim başına tek sayfa, o sayfadaki her A ve AA bulgusunun ayrıntısı, özet PDF ve Excel raporları. |
-  | Pro | Free'deki her şey, ayrıca birden çok sayfa taraması (planınızın izin verdiği sayıda sayfa, her kanalda aynı), WCAG AAA bulguları, yapay zekâ kod düzeltme önerileri, tam PDF ve Excel raporları, CI denetimi (GitHub Action ve CI'da `accessfy` komutu, `audit:ci` anahtar kapsamı). |
+  | Free (ücretsiz hesap) | Anahtarınızla çalışır (MCP sunucusu, CLI, VS Code, editör kitleri). Denetim başına tek sayfa, o sayfadaki her A ve AA bulgusunun ayrıntısı, özet PDF ve Excel raporları; accessfy.ai panelinde yapay zekâ kod düzeltme önerileri (aylık yapay zekâ kredinizden düşer). |
+  | Pro | Free'deki her şey, ayrıca birden çok sayfa taraması (planınızın izin verdiği sayıda sayfa, her kanalda aynı), WCAG AAA bulguları, tam PDF ve Excel raporları, CI denetimi (GitHub Action ve CI'da `accessfy` komutu, `audit:ci` anahtar kapsamı). |
   | Team ve üzeri | Pro'daki her şey, ayrıca REST API ve canlı köprü. |
   <!-- afy:plan-block:end -->
 
   Fiyatlar ve tam liste: https://accessfy.ai/pricing
 - **Anahtar:** panel → Ayarlar → API anahtarları, **CI denetimi (audit:ci)** izniyle. Bir yıl geçerlidir; süresi dolmadan yenisini oluşturup sırrı güncelleyin.
 - **Aylık hak:** denetlenen her sayfa, planınızın aylık tarama hakkından bir tarama düşer. Aylık tarama hakkı: Free 300 (günde en çok 30); ücretli planlarda plan sınırları geçerlidir. Tüm Accessfy araçları tek sayacı paylaşır (panel, Chrome uzantısı, VS Code, MCP sunucusu ve CLI, Claude Code, test-matchers, GitHub Action, Netlify, REST API); birden çok sayfalı koşuda her sayfa bir tarama sayılır. Koşu başına sayfa: Free 1; ücretli planlarda sınır planınıza göre uygulanır. Eylem iş akışı koşu kimliğini (`X-CI-Run-Id`) gönderir ve sunucu o koşunun sayfalarını sayar; sınır dolunca (`run_page_limit`) kalan sayfalar taranmaz ve aylık haktan düşmez, günlük, ek açıklama ve iş özeti bunu yazar (`exit-reason: stopped-early`).
-- **Sayfalar birkaçı birlikte denetlenir** (`concurrency`, varsayılan 3; ilk sayfa tek başına). 3 dakikadan uzun süren bir sayfa denetimi durdurulur ve başarısız sayılır. Uzun listeler daha uzun sürer; gerekirse birkaç adıma bölün.
+- **Sayfalar birkaçı birlikte denetlenir** (`concurrency`, varsayılan 3; ilk sayfa tek başına). 5 dakikadan uzun süren bir sayfa denetimi durdurulur ve başarısız sayılır. Uzun listeler daha uzun sürer; gerekirse birkaç adıma bölün.
 
 ## Sık sorunlar
 
